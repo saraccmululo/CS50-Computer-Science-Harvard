@@ -1,0 +1,11 @@
+sort1 uses: Bubble Sort
+
+How do you know?: because it was the fastest of all when sorting data that was already sorted (omega(n)), despite being the slowest of all with the random and reversed text files.
+
+sort2 uses: Merge Sort
+
+How do you know?: because it was the fastest overall and there were no difference in time when sorting the random, reversed or sorted text files.
+
+sort3 uses: Selection Sort
+
+How do you know?: because there was no difference in time when sorting the random, the reversed and the sorted text files and it was one of the slowest in time.
