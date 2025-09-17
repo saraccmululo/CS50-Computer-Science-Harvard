@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+        </script>
+    </head>
+
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>What's the food that never spoils?</h3>
+                <button class="quiz-button" value="Beef Jerk">Beef jerk</button>
+                <button class="quiz-button" value="Nuts">Nuts</button>
+                <button class="quiz-button" value="Honey">Honey</button>
+                <button class="quiz-button" value="Dried fruit">Dried fruit</button>
+                <p id="feedback1"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>What is the name of the second largest planet in our Solar System?</h3>
+                <input name="answer" type="text">
+                <button id="buttonSubmit">Check Answer</button>
+                <p id="feedback2"></p>
+            </div>
+        </div>
+
+        <script>
+            // Select all buttons
+            const buttons = document.querySelectorAll('.quiz-button'); //querySelectorAll returns an array of all matching elements.
+
+            buttons.forEach(button => { //.forEach() is a method available on arrays that allows you to loop over each item and run a function for it.
+                button.addEventListener('click', (event) => { //install an event listener for each button
+                    if (event.target.value === "Honey") { // check the button value
+                        event.target.style.backgroundColor = "#008000"; // green
+                        document.querySelector('#feedback1').innerHTML = "Correct!";
+                    } else {
+                        event.target.style.backgroundColor = "#FF0000"; // red
+                        document.querySelector('#feedback1').innerHTML = "Incorrect";
+                    }
+                });
+            });
+
+            document.querySelector('#buttonSubmit').addEventListener('click', () => {
+                //Here, event.target is the button, because the click happened on #buttonSubmit.
+                // Buttons don’t have the user’s answer— need to get the value from the input field instead.
+                if (document.querySelector('input').value.toLowerCase() === "saturn") {
+                    document.querySelector('input').style.backgroundColor = "#008000"; // green
+                    document.querySelector('#feedback2').innerHTML = "Correct!";
+                } else {
+                    document.querySelector('input').style.backgroundColor = "#FF0000"; // red
+                    document.querySelector('#feedback2').innerHTML = "Incorrect";
+                }
+            })
+        </script>
+    </body>
+
+</html>
