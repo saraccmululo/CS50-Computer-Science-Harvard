@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <!-- Header font -->
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <!-- Body font -->
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+        <title>Cozy Café</title>
+    </head>
+
+    <body>
+        <header>
+            <div class="branding">
+                <img src="logo.png" alt="Sunshine Café logo with a yellow sun resting on a white cloud" class="logo">
+                <div class="title">
+                    <h1><a href="index.html">Sunshine Café</a></h1>
+                    <h2>Cute space, cozy food</h2>
+                </div>
+            </div>
+            <nav class="nav">
+                <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                <a class="nav-link" href="reservation.html">Reservation</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+        </header>
+        <main class="menu-section">
+            <h4>Our Brunch Menu</h4>
+
+            <label for="max-price">Price:</label>
+            <input type="number" id="max-price" placeholder="$">
+            <button id="filter-btn">Filter</button>
+            <button id="reset-btn">Reset</button>
+
+            <table class="table table-hover menu-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th class="text-center px-4">Price</th>
+                        <th>Ingredients</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Latte</td>
+                        <td class="text-center px-4">$4</td>
+                        <td>Espresso, steamed milk, foam</td>
+
+                    </tr>
+                    <tr>
+                        <td>Matcha Latte</td>
+                        <td class="text-center px-4">$5</td>
+                        <td>Matcha, steamed milk, sweetener</td>
+                    </tr>
+                    <tr>
+                        <td>Pancakes</td>
+                        <td class="text-center px-4">$8</td>
+                        <td>Flour, eggs, milk, maple syrup</td>
+                    </tr>
+                    <tr>
+                        <td>French Toast</td>
+                        <td class="text-center px-4">$9</td>
+                        <td>Brioche, eggs, cinnamon, maple syrup</td>
+                    </tr>
+                    <tr>
+                        <td>Eggs Benedict</td>
+                        <td class="text-center px-4">$12</td>
+                        <td>Poached eggs, English muffin, hollandaise, ham</td>
+                    </tr>
+                    <tr>
+                        <td>Granola Bowl</td>
+                        <td class="text-center px-4">$6</td>
+                        <td>Granola, yogurt, fresh berries, honey</td>
+                    </tr>
+                    <tr>
+                        <td>Caprese Salad</td>
+                        <td class="text-center px-4">$8</td>
+                        <td>Tomatoes, mozzarella, basil, balsamic glaze</td>
+                    </tr>
+                    <tr>
+                        <td>Smoked Salmon Bagel</td>
+                        <td class="text-center px-4">$10</td>
+                        <td>Bagel, cream cheese, smoked salmon, capers</td>
+                    </tr>
+                    <tr>
+                        <td>Avocado Toast</td>
+                        <td class="text-center px-4">$7</td>
+                        <td>Sourdough, avocado, cherry tomatoes, olive oil</td>
+                    </tr>
+                    <tr>
+                        <td>Chocolate Croissant</td>
+                        <td class="text-center px-4">$4</td>
+                        <td>Flaky pastry, dark chocolate</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <footer>
+            <h6>Made by <strong>Sara Costa Cabral Mululo </strong>for <a href="https://cs50.harvard.edu/x/psets/8/homepage/">Harvard CS50 Problem Set 8</a></h6>
+        </footer>
+
+        <script>
+            const rows = document.querySelectorAll(".menu-table tbody tr");
+            const maxPriceInput = document.getElementById("max-price");
+            const filterBtn = document.getElementById("filter-btn");
+            const resetBtn = document.getElementById("reset-btn");
+            // Filter button
+            filterBtn.addEventListener("click", () => {
+                const maxPrice = Number(maxPriceInput.value);
+                // convert user input to number  
+                if (!maxPrice) return; // do nothing if input is empty or 0
+                rows.forEach(row => {
+                    const price = Number(row.cells[1].textContent.replace("$", ""));
+                    row.style.display = price > maxPrice ? "none" : ""; // hide if price is too high
+                });
+            });
+
+            // Reset button
+            resetBtn.addEventListener("click", () => {
+                maxPriceInput.value = ""; // clear input
+                rows.forEach(row => row.style.display = ""); // show all rows
+            });
+        </script>
+    </body>

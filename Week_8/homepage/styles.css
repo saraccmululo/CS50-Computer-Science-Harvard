@@ -1,0 +1,316 @@
+html,
+body {
+    height: 100%;
+    /* full viewport height */
+    margin: 5px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    color: #333;
+}
+
+header {
+    padding: 1rem;
+}
+
+header .title h1,
+header .title h2 {
+    font-family: 'Pacifico', cursive;
+}
+
+header h1 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    /* vertically centers logo and text */
+    gap: 1rem;
+    /* space between logo and text */
+}
+
+/* Logo size */
+.logo {
+    width: 100px;
+    /* adjust size */
+    height: auto;
+}
+
+/* Title and subtitle */
+.title h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.title h2 {
+    margin: 0;
+    font-size: 1.0rem;
+    color: #666;
+}
+
+.nav {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    /* space between links */
+    background-color: #fff8cc;
+    /* light yellow */
+    border-radius: 8px;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    color: #f4a300;
+}
+
+.carousel-inner img {
+    width: 100%;
+    /* full width */
+    height: 40vh;
+    /* 60% of viewport height */
+    max-height: 500px;
+    object-fit: contain;
+}
+
+/* adjust height on smaller screens */
+@media (max-width: 768px) {
+    .carousel-inner img {
+        height: 40vh;
+        /* smaller height on tablets/mobiles */
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-inner img {
+        height: 30vh;
+        /* smaller height on phones */
+    }
+}
+
+main {
+    flex: 1;
+}
+
+.invite {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+#invite-h3 {
+    font-family: 'Pacifico', cursive;
+    color: #f4a300;
+}
+
+.card {
+    max-width: 300px
+}
+
+.btn-sun {
+    background-color: #f4a300;
+    color: white;
+    border: none;
+    width: 150px;/* fixed width */
+    margin: 0.5rem auto 0 auto;/* centers the button inside the card */
+    display: block;/* allows margin auto to center */
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-sun:hover {
+    background-color: #e59500;
+    /* slightly darker on hover */
+    color: white;
+}
+
+.card-text {
+    text-align: center;
+}
+
+.menu-section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: 'Quicksand', sans-serif;
+    color: #333;
+}
+
+.menu-section h4 {
+    text-align: left;
+    font-family: 'Pacifico', cursive;
+    color: #f4a300;
+    margin-bottom: 2rem;
+}
+
+#filter-btn{
+    background-color: #f4a300;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    padding: 4px 10px;    /* better sizing */
+    cursor: pointer;       /* pointer on hover */
+    transition: background-color 0.3s;
+}
+
+#filter-btn:hover {
+    background-color: #e59500;
+    color: white;
+}
+label[for="max-price"] {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+#max-price {
+    margin-bottom: 10px;
+    padding: 3px;
+    width: 100px;
+}
+
+#reset-btn{
+    background-color: white;
+    color: #f4a300;
+    border: 1px solid #f4a300;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    padding: 3px 10px;    /* better sizing */
+    cursor: pointer;       /* pointer on hover */
+    transition: background-color 0.3s;
+}
+
+#reset-btn:hover {
+    background-color: #e59500;
+    color: white;
+}
+
+.reservation-section h4 {
+    text-align: left;
+    font-family: 'Pacifico', cursive;
+    color: #f4a300;
+    margin-bottom: 2rem;
+}
+
+.reservation-form {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fffbea;
+    /* light café yellow */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.reservation-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+.reservation-form p {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.reservation-form input,
+.reservation-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.reservation-form input:focus,
+.reservation-form textarea:focus {
+    border-color: #f4a300;
+    /* orange focus */
+    outline: none;
+    box-shadow: 0 0 5px rgba(244, 163, 0, 0.5);
+}
+
+.contact-section h4 {
+    text-align: left;
+    font-family: 'Pacifico', cursive;
+    color: #f4a300;
+    margin-bottom: 2rem;
+}
+
+.contact-form {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fffbea;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #f4a300;
+    /* orange focus */
+    outline: none;
+    box-shadow: 0 0 5px rgba(244, 163, 0, 0.5);
+}
+
+footer {
+    background-color: #fff8cc;
+    text-align: center;
+    padding: 1rem 0;
+    color: #333;
+    width: 100%;
+}
+
+footer h5 {
+    margin: 0;
+}
+
+footer a {
+    color: #f4a300;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

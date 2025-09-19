@@ -1,0 +1,32 @@
+HTML tags used:
+<header>
+<nav>
+<a>
+<img>
+<h1>
+<h2>
+<h4>
+<h6>
+<p>
+<main>
+<div>
+<form>
+<label>
+<input>
+<textarea>
+<button>
+<table>
+
+CSS Properties used:
+font-family
+color
+background-color
+margin
+padding
+text-align
+
+BootStrap and JS used:
+I used Bootstrap Carousel, Bootstrap Buttons, BootStrap Cards, and Bootstrap Navbar.
+I used JavaScript to create a typewriter effect on the homepage title,
+a price filter on the menu page, a confirmation message on the reservation page
+and a character counter on the contact page.
