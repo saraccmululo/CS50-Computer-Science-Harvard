@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy Shares
+{% endblock %}
+
+{% block main %}
+    <h2>Buy Shares</h2>
+    <form action="{{url_for('buy')}}" method="POST">
+        <input type="text" name="symbol" autofocus id="symbol" placeholder="Symbol">
+        <br />
+        <input type="text" name="shares" id="shares" placeholder="Shares">
+        <button type="submit">Buy</button>
+    </form>
+
+{% endblock %}
