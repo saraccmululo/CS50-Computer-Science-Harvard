@@ -1,5 +1,0 @@
-backend/.env
-calendar.db
-*.pyc
-__pycache__/
-venv
